@@ -1,0 +1,2128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Research Design Treasure Hunt</title>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --surface-alt: #eef2f6;
+      --text: #16202a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-text: #ffffff;
+      --success-bg: #ecfdf5;
+      --success-border: #059669;
+      --success-text: #065f46;
+      --error-bg: #fef2f2;
+      --error-border: #dc2626;
+      --error-text: #991b1b;
+      --warn-bg: #fffbeb;
+      --warn-border: #d97706;
+      --warn-text: #92400e;
+      --focus-ring: #2563eb;
+      --radius: 12px;
+      --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 18px;
+      line-height: 1.55;
+      color: var(--text);
+      background-color: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+
+    header.app-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .app-title {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 1rem;
+      cursor: pointer;
+      border-radius: var(--radius);
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.05s ease;
+    }
+
+    button:focus-visible,
+    input:focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-text);
+      border: 2px solid var(--primary);
+      padding: 14px 22px;
+      font-weight: 600;
+      min-height: 50px;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 2px solid var(--border);
+      padding: 10px 16px;
+      font-weight: 600;
+      min-height: 44px;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--surface-alt);
+      border-color: #94a3b8;
+    }
+
+    .btn-danger-outline {
+      background: var(--surface);
+      color: var(--error-text);
+      border: 2px solid var(--error-border);
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      min-height: 42px;
+    }
+
+    .btn-danger-outline:hover:not(:disabled) {
+      background: var(--error-bg);
+    }
+
+    /* Card Containers */
+    .card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    /* Team Selection Grid */
+    .team-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    @media (min-width: 600px) {
+      .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .team-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      padding: 20px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .team-btn:hover {
+      border-color: var(--primary);
+      background: #f8fafc;
+    }
+
+    .team-btn-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .team-btn-sub {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .team-btn-status {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      margin-bottom: 20px;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width 0.3s ease;
+    }
+
+    /* Stage Header */
+    .stage-badge {
+      display: inline-block;
+      background: var(--surface-alt);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+
+    .stage-heading {
+      margin: 0 0 12px;
+      font-size: 1.35rem;
+    }
+
+    /* Papers List (Stage 2) */
+    .papers-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 18px 0 24px;
+    }
+
+    .paper-card {
+      background: var(--surface-alt);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+
+    .paper-citation {
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin-bottom: 6px;
+    }
+
+    .paper-summary {
+      margin: 0;
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    /* MCQ Options */
+    .question-block {
+      margin-top: 16px;
+    }
+
+    .question-block + .question-block {
+      margin-top: 28px;
+      padding-top: 24px;
+      border-top: 2px dashed var(--border);
+    }
+
+    .question-prompt {
+      font-weight: 700;
+      margin: 0 0 14px;
+      font-size: 1.05rem;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      padding: 16px;
+      border-radius: var(--radius);
+      font-size: 1rem;
+      line-height: 1.45;
+      color: var(--text);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #f8fafc;
+    }
+
+    .option-btn.selected-correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+      font-weight: 600;
+    }
+
+    .option-btn.selected-wrong {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+    }
+
+    .option-letter {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    /* Feedback Banners */
+    .feedback-box {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 2px solid;
+      font-size: 0.98rem;
+    }
+
+    .feedback-error {
+      background: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+    }
+
+    .feedback-success {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    .feedback-warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .lockout-timer {
+      display: inline-block;
+      margin-top: 6px;
+      font-weight: 700;
+    }
+
+    /* Stage 4 Checkpoint */
+    .clue-box {
+      background: var(--warn-bg);
+      border: 2px solid var(--warn-border);
+      color: var(--warn-text);
+      padding: 16px;
+      border-radius: var(--radius);
+      margin: 16px 0;
+    }
+
+    .checkpoint-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    @media (min-width: 540px) {
+      .checkpoint-form {
+        flex-direction: row;
+      }
+    }
+
+    .text-input {
+      flex: 1;
+      font-family: inherit;
+      font-size: 1.05rem;
+      padding: 12px 16px;
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      min-height: 50px;
+    }
+
+    /* Summary Table */
+    .summary-list {
+      margin: 20px 0;
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .summary-row {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .summary-row:last-child {
+      border-bottom: none;
+    }
+
+    .summary-row:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    .summary-label {
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .summary-value {
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    /* Admin / Facilitator View */
+    .admin-panel {
+      background: #1e293b;
+      color: #f8fafc;
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 24px;
+      border: 3px solid #f59e0b;
+    }
+
+    .admin-panel h2 {
+      margin: 0 0 12px;
+      font-size: 1.2rem;
+      color: #fbbf24;
+    }
+
+    .admin-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .admin-select {
+      font-family: inherit;
+      font-size: 0.95rem;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #f8fafc;
+    }
+
+    .admin-answer-key {
+      background: #0f172a;
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .admin-answer-key p {
+      margin: 6px 0;
+    }
+
+    /* Print Styles */
+    @media print {
+      body {
+        background: #ffffff;
+        font-size: 12pt;
+      }
+      .no-print,
+      .admin-panel,
+      .action-bar,
+      .progress-wrap {
+        display: none !important;
+      }
+      .card {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+      }
+      .summary-list {
+        border: 1px solid #000;
+      }
+      .summary-row {
+        border-bottom: 1px solid #ccc;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="app-header">
+      <div>
+        <h1 class="app-title">Research Design Treasure Hunt</h1>
+        <p class="subtitle">Business Research Methods &bull; Master's Workshop</p>
+      </div>
+      <div id="header-controls" class="no-print"></div>
+    </header>
+
+    <!-- Hidden Facilitator Panel (Activated via #admin) -->
+    <section id="admin-root" class="admin-panel" hidden aria-label="Facilitator Controls"></section>
+
+    <!-- Main Application Root -->
+    <main id="app-root" aria-live="polite"></main>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * LECTURER CONFIGURATION & CONTENT PACK
+     * Edit unlock phrases, papers, questions, options, and hints directly below.
+     * Options are displayed in the exact order listed here (never shuffled).
+     * ============================================================================
+     */
+    const GAME_CONFIG = {
+      lockoutSeconds: 5,
+      teams: {
+        A: {
+          id: "A",
+          name: "Team A",
+          shortTitle: "Sustainable procurement in SMEs",
+          unlockPhrase: "CHANGE-ME-A",
+          lecturerClue: "Reality is out there waiting to be measured.",
+          stages: {
+            1: {
+              title: "Stage 1: Research Topic",
+              prompt: "Which research topic is appropriately focused and feasible for a master's dissertation?",
+              options: [
+                {
+                  text: "Sustainability in business",
+                  correct: false,
+                  hint: "Too broad — you could spend ten years studying this without a clear boundary."
+                },
+                {
+                  text: "An investigation of sustainable procurement practices among Irish SMEs, in the context of EU sustainability expectations, with a focus on owner-manager intention and management support.",
+                  correct: true
+                },
+                {
+                  text: "One Dublin firm's 2024 supplier contract",
+                  correct: false,
+                  hint: "Too narrow — a single contract does not give enough scope to examine patterns across SMEs."
+                }
+              ]
+            },
+            2: {
+              title: "Stage 2: Literature and Gap",
+              intro: "Read the five papers in your team's literature pack below, then identify the clearest research gap.",
+              papers: [
+                {
+                  citation: "Bhatti et al. (2023), Technovation, 127, 102831",
+                  summary: "A survey of servitized SMEs in Pakistan using PLS-SEM. Sustainable procurement raised environmental, economic and social performance but not operational performance, and eco-innovation partly mediated the effects."
+                },
+                {
+                  citation: "Bani Mfarrej et al. (2025), Cleaner and Responsible Consumption",
+                  summary: "Sustainability leadership has a modest direct effect. About 90% of its impact flows through sustainable procurement and organisational learning."
+                },
+                {
+                  citation: "Hinterhuber & Khan (2025), Int. Journal of Operations & Production Management, 45(13), 28–52",
+                  summary: "A TPB survey of 465 procurement professionals. Behavioural intention was the strongest driver of sustainable procurement."
+                },
+                {
+                  citation: "Ghana SME Study (Verify authors & journal)",
+                  summary: "A time-lagged survey of 500 SME managers using PLS-SEM. Sustainable procurement improved performance via green innovation, and top management support moderated the links."
+                },
+                {
+                  citation: "DETE / Amárach (2024), SME Sustainability Research",
+                  summary: "A survey of 310 Irish businesses. One-third said sustainability credentials matter in procurement decisions, rising to 45% for medium-sized firms."
+                }
+              ],
+              prompt: "Based on the five papers above, what is the gap your study will address?",
+              options: [
+                {
+                  text: "Nobody has ever studied sustainable procurement in any organisation.",
+                  correct: false,
+                  hint: "Check the five papers right above — several studies already examine sustainable procurement."
+                },
+                {
+                  text: "The pack's evidence is mostly overseas samples or professionals in larger firms, so smaller Irish firms are under-examined.",
+                  correct: true
+                },
+                {
+                  text: "Sustainable procurement has been proven to have zero effect on firm performance.",
+                  correct: false,
+                  hint: "Look again at Bhatti et al. (2023) and the Ghana study — both found positive performance effects."
+                }
+              ]
+            },
+            3: {
+              title: "Stage 3: Research Question",
+              prompt: "Which research question aligns best with your topic and literature gap?",
+              options: [
+                {
+                  text: "Why is sustainability good for society?",
+                  correct: false,
+                  hint: "This is a broad normative question rather than a specific, empirically testable research question."
+                },
+                {
+                  text: "To what extent do owner-manager intention and top management support predict sustainable procurement practices in Irish SMEs?",
+                  correct: true
+                },
+                {
+                  text: "How do Irish business owners emotionally feel about green procurement?",
+                  correct: false,
+                  hint: "This shifts the study toward subjective feelings rather than testing predictors and relationships."
+                }
+              ]
+            },
+            5: {
+              title: "Stage 5: Research Philosophy",
+              prompt: "Considering your research question and your lecturer's clue, which research philosophy fits best?",
+              options: [
+                {
+                  text: "Interpretivism",
+                  correct: false,
+                  hint: "Interpretivism focuses on subjective meanings rather than objectively measuring relationships between variables."
+                },
+                {
+                  text: "Positivism",
+                  correct: true
+                },
+                {
+                  text: "Postmodernism",
+                  correct: false,
+                  hint: "Postmodernism critiques power and dominant narratives rather than measuring predictors across firms."
+                }
+              ]
+            },
+            6: {
+              title: "Stage 6: Research Approach",
+              prompt: "Which approach to theory development matches your design?",
+              options: [
+                {
+                  text: "Inductive — building a brand-new theory from open-ended observations without prior hypotheses.",
+                  correct: false,
+                  hint: "You already have established constructs (intention, management support) from prior literature to test."
+                },
+                {
+                  text: "Deductive — testing a theoretical model and hypotheses specified before data collection.",
+                  correct: true
+                },
+                {
+                  text: "Ethnographic — immersing yourself in daily cultural rituals over months.",
+                  correct: false,
+                  hint: "Ethnography is a qualitative strategy, not a theory-testing approach for structural relationships."
+                }
+              ]
+            },
+            7: {
+              title: "Stage 7: Research Method",
+              prompt: "Which data collection and analysis method fits your philosophy and approach?",
+              options: [
+                {
+                  text: "A single-firm ethnography using participant observation field notes.",
+                  correct: false,
+                  hint: "Observing one firm will not let you statistically test predictors across Irish SMEs."
+                },
+                {
+                  text: "A cross-sectional survey with validated scales, analysed with regression or PLS-SEM.",
+                  correct: true
+                },
+                {
+                  text: "Eight unstructured interviews analysed through poetic narrative.",
+                  correct: false,
+                  hint: "Eight interviews cannot provide the statistical power needed to test 'to what extent' predictors work."
+                }
+              ]
+            },
+            8: {
+              title: "Stage 8: Sampling and Ethics",
+              questions: [
+                {
+                  key: "sample",
+                  prompt: "Part A — Sampling: How should you recruit participants?",
+                  options: [
+                    {
+                      text: "A convenience sample of five friends who own local shops.",
+                      correct: false,
+                      hint: "Five friends introduces severe selection bias and lacks statistical power for regression or PLS-SEM."
+                    },
+                    {
+                      text: "A probability or large random sample of Irish SME owner-managers, guided by a statistical power analysis.",
+                      correct: true
+                    }
+                  ]
+                },
+                {
+                  key: "ethics",
+                  prompt: "Part B — Ethics: What is the key ethical safeguard for this study?",
+                  options: [
+                    {
+                      text: "Publish each SME's company name alongside its sustainability score to encourage accountability.",
+                      correct: false,
+                      hint: "Naming small firms exposes identifiable individuals and violates research confidentiality."
+                    },
+                    {
+                      text: "In small firms, answers can identify individuals. Use anonymous responses, voluntary consent, and GDPR-compliant storage.",
+                      correct: true
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+
+        B: {
+          id: "B",
+          name: "Team B",
+          shortTitle: "Hybrid work and wellbeing",
+          unlockPhrase: "CHANGE-ME-B",
+          lecturerClue: "There isn't one reality, there are as many as there are people in the room.",
+          stages: {
+            1: {
+              title: "Stage 1: Research Topic",
+              prompt: "Which research topic is appropriately focused and feasible for a master's dissertation?",
+              options: [
+                {
+                  text: "Work and happiness",
+                  correct: false,
+                  hint: "Too broad — it lacks a specific population, organisational setting, or work arrangement."
+                },
+                {
+                  text: "An investigation of hybrid working and team wellbeing among line managers in mid-sized service firms, in the post-pandemic context, with a focus on how managers support wellbeing.",
+                  correct: true
+                },
+                {
+                  text: "One manager's feelings on a rainy Tuesday",
+                  correct: false,
+                  hint: "Too narrow — a single moment for one person cannot sustain a master's research design."
+                }
+              ]
+            },
+            2: {
+              title: "Stage 2: Literature and Gap",
+              intro: "Read the five papers in your team's literature pack below, then identify the clearest research gap.",
+              papers: [
+                {
+                  citation: "Aksnes, Egeland, Nordberg, Skarpaas & Nilsen (2026), Scand. J. Work and Organizational Psychology, 11(1)",
+                  summary: "59 interviews in five Norwegian organisations. Hybrid work gave workers resources such as better balance and motivation, but blurred the line between health and illness and raised expectations of availability."
+                },
+                {
+                  citation: "Tackett & Lemon (2025), Public Relations Inquiry",
+                  summary: "21 participants. Themes included tension between work and home demands and communication acting as both a tool and a constraint."
+                },
+                {
+                  citation: "Dale, Wilson & Tucker (2024), Int. Journal of Workplace Health Management",
+                  summary: "A qualitative online survey of 412 workers. Hybrid work acts as both a job resource and a job demand."
+                },
+                {
+                  citation: "\"It needs to be the right blend\", Employee Relations, 44(2) (2022; verify authors)",
+                  summary: "40 remote e-workers in a British IT firm. Wellbeing is multidimensional, and detachment from work is under-explored."
+                },
+                {
+                  citation: "Qualitative study of hybrid workers in learning organisations (2026; verify journal & authors)",
+                  summary: "35 interviews. The main challenges were communication gaps, technology and security concerns, and keeping culture and engagement."
+                }
+              ],
+              prompt: "Based on the five papers above, what is the gap your study will address?",
+              options: [
+                {
+                  text: "Hybrid work has never been studied qualitatively.",
+                  correct: false,
+                  hint: "Look at the pack — almost all five studies used qualitative interviews or open-ended surveys."
+                },
+                {
+                  text: "Every study in the pack asks employees. None examines line managers, who have to implement hybrid policy and support team wellbeing.",
+                  correct: true
+                },
+                {
+                  text: "Employees universally dislike hybrid work and want full-time office mandates.",
+                  correct: false,
+                  hint: "Aksnes et al. (2026) and Dale et al. (2024) show hybrid work acts as a positive resource as well as a demand."
+                }
+              ]
+            },
+            3: {
+              title: "Stage 3: Research Question",
+              prompt: "Which research question aligns best with your topic and literature gap?",
+              options: [
+                {
+                  text: "Does hybrid work raise employee wellbeing scores by exactly 10%?",
+                  correct: false,
+                  hint: "That is a narrow quantitative hypothesis about employees, not an exploratory question about line managers."
+                },
+                {
+                  text: "How do line managers make sense of supporting team wellbeing under hybrid working?",
+                  correct: true
+                },
+                {
+                  text: "What is the single best hybrid policy for every company in the world?",
+                  correct: false,
+                  hint: "Context-free prescriptive questions ('single best policy') are unsuitable for qualitative inquiry."
+                }
+              ]
+            },
+            5: {
+              title: "Stage 5: Research Philosophy",
+              prompt: "Considering your research question and your lecturer's clue, which research philosophy fits best?",
+              options: [
+                {
+                  text: "Positivism",
+                  correct: false,
+                  hint: "Positivism assumes a single objective reality to be measured, rather than exploring how managers make sense of experiences."
+                },
+                {
+                  text: "Interpretivism",
+                  correct: true
+                },
+                {
+                  text: "Behaviourism",
+                  correct: false,
+                  hint: "Behaviourism ignores internal sense-making and focuses only on observable stimulus-response actions."
+                }
+              ]
+            },
+            6: {
+              title: "Stage 6: Research Approach",
+              prompt: "Which approach to theory development matches your design?",
+              options: [
+                {
+                  text: "Deductive — testing pre-set statistical hypotheses with closed rating scales.",
+                  correct: false,
+                  hint: "You are exploring how managers interpret a complex situation rather than testing predefined numerical hypotheses."
+                },
+                {
+                  text: "Inductive — allowing themes and conceptual insights to emerge from participants' accounts.",
+                  correct: true
+                },
+                {
+                  text: "Experimental — randomly assigning managers to manipulate team stress levels.",
+                  correct: false,
+                  hint: "Manipulating team stress is neither aligned with your 'how do managers make sense' question nor ethical."
+                }
+              ]
+            },
+            7: {
+              title: "Stage 7: Research Method",
+              prompt: "Which data collection and analysis method fits your philosophy and approach?",
+              options: [
+                {
+                  text: "A 500-person multiple-choice questionnaire analysed with ANOVA.",
+                  correct: false,
+                  hint: "Closed survey items will not capture rich, nuanced sense-making from line managers."
+                },
+                {
+                  text: "Semi-structured interviews analysed with thematic analysis or the Gioia method.",
+                  correct: true
+                },
+                {
+                  text: "A laboratory reaction-time experiment.",
+                  correct: false,
+                  hint: "Lab experiments strip away the workplace context you want to understand."
+                }
+              ]
+            },
+            8: {
+              title: "Stage 8: Sampling and Ethics",
+              questions: [
+                {
+                  key: "sample",
+                  prompt: "Part A — Sampling: How should you recruit participants?",
+                  options: [
+                    {
+                      text: "A random probability sample of 1,000 entry-level employees.",
+                      correct: false,
+                      hint: "Your research focuses on line managers' experiences, not a large quantitative sample of junior staff."
+                    },
+                    {
+                      text: "Purposive sampling of line managers across mid-sized service firms, continuing until thematic saturation.",
+                      correct: true
+                    }
+                  ]
+                },
+                {
+                  key: "ethics",
+                  prompt: "Part B — Ethics: What is the key ethical safeguard for this study?",
+                  options: [
+                    {
+                      text: "Ask HR directors to nominate managers and share interview transcripts back with HR.",
+                      correct: false,
+                      hint: "HR-led recruitment creates coercion risks, and sharing transcripts breaches confidentiality."
+                    },
+                    {
+                      text: "Managers will discuss sensitive team issues and named staff. Pseudonymise people and firms, avoid HR-led recruitment, and prepare a distress protocol.",
+                      correct: true
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+
+        C: {
+          id: "C",
+          name: "Team C",
+          shortTitle: "Generative AI at work",
+          unlockPhrase: "CHANGE-ME-C",
+          lecturerClue: "Whatever works to answer the question.",
+          stages: {
+            1: {
+              title: "Stage 1: Research Topic",
+              prompt: "Which research topic is appropriately focused and feasible for a master's dissertation?",
+              options: [
+                {
+                  text: "AI and the future of humanity",
+                  correct: false,
+                  hint: "Far too broad — narrow it down to a specific workplace group, tool type, and outcome."
+                },
+                {
+                  text: "An investigation of generative AI use among knowledge workers in mid-sized professional services firms, in the context of early adoption, with a focus on literacy and team workflow.",
+                  correct: true
+                },
+                {
+                  text: "One analyst's ChatGPT prompt yesterday afternoon",
+                  correct: false,
+                  hint: "Too narrow — a single prompt cannot support a master's-level empirical investigation."
+                }
+              ]
+            },
+            2: {
+              title: "Stage 2: Literature and Gap",
+              intro: "Read the five papers in your team's literature pack below, then identify the clearest research gap.",
+              papers: [
+                {
+                  citation: "GenAI use and work outcomes (2026, ScienceDirect; verify authors & journal)",
+                  summary: "A survey of 1,001 employees before a company-wide rollout. There were small positive links to engagement and performance, and GenAI literacy moderated several of them."
+                },
+                {
+                  citation: "GenAI adoption and job crafting (2025, Nature portfolio; verify journal)",
+                  summary: "291 pairs of participants in two waves in China. Adoption increased job crafting, which in turn raised career commitment."
+                },
+                {
+                  citation: "Exploratory case study (Springer, 2024)",
+                  summary: "17 interviews. GenAI automated routine tasks and sped up skill acquisition, but upskilling took time and team workflow suffered."
+                },
+                {
+                  citation: "Energy company case study (arXiv, 2026, preprint)",
+                  summary: "16 interviews. Adoption depended on fit with existing workflows more than on traditional technology acceptance factors, and people preferred human-in-the-loop use."
+                },
+                {
+                  citation: "Bibliometric review (2026, ScienceDirect)",
+                  summary: "GenAI is reshaping workplace architecture and managerial agency."
+                }
+              ],
+              prompt: "Based on the five papers above, what is the gap your study will address?",
+              options: [
+                {
+                  text: "No quantitative surveys have ever been conducted on generative AI at work.",
+                  correct: false,
+                  hint: "The first two papers in the pack are large quantitative surveys (1,001 employees and 291 pairs)."
+                },
+                {
+                  text: "Surveys show modest benefits that depend on literacy, while interviews show workflow disruption. Nothing in the pack combines both views in the same setting.",
+                  correct: true
+                },
+                {
+                  text: "Generative AI has already completely replaced all knowledge workers.",
+                  correct: false,
+                  hint: "The energy company study specifically notes that workers preferred human-in-the-loop collaboration."
+                }
+              ]
+            },
+            3: {
+              title: "Stage 3: Research Question",
+              prompt: "Which research question aligns best with your topic and literature gap?",
+              options: [
+                {
+                  text: "Is artificial intelligence good or bad?",
+                  correct: false,
+                  hint: "Too vague and value-laden to guide an empirical mixed-methods study."
+                },
+                {
+                  text: "How does GenAI literacy relate to perceived productivity, and how do employees explain the effects on team workflow?",
+                  correct: true
+                },
+                {
+                  text: "Does GenAI cause national unemployment to rise over the next 20 years?",
+                  correct: false,
+                  hint: "Macroeconomic labour forecasting over 20 years cannot be answered in a firm-level master's study."
+                }
+              ]
+            },
+            5: {
+              title: "Stage 5: Research Philosophy",
+              prompt: "Considering your two-part research question and your lecturer's clue, which research philosophy fits best?",
+              options: [
+                {
+                  text: "Pure Positivism",
+                  correct: false,
+                  hint: "Pure positivism struggles to incorporate the open-ended qualitative 'how do employees explain' part of your question."
+                },
+                {
+                  text: "Pragmatism",
+                  correct: true
+                },
+                {
+                  text: "Radical Constructivism",
+                  correct: false,
+                  hint: "Radical constructivism rejects quantitative measurement of relationships like literacy and productivity."
+                }
+              ]
+            },
+            6: {
+              title: "Stage 6: Research Approach",
+              prompt: "Which approach to theory development matches a mixed-methods pragmatic design?",
+              options: [
+                {
+                  text: "Purely deductive — locking everything to a single rigid hypothesis test with no exploratory follow-up.",
+                  correct: false,
+                  hint: "Theory and data keep informing each other across quantitative and qualitative phases."
+                },
+                {
+                  text: "Abductive / iterative — moving back and forth between quantitative patterns and qualitative explanations.",
+                  correct: true
+                },
+                {
+                  text: "Purely grounded theory — refusing to read any prior literature before collecting data.",
+                  correct: false,
+                  hint: "You are building directly on existing literacy and workflow concepts from the literature pack."
+                }
+              ]
+            },
+            7: {
+              title: "Stage 7: Research Method",
+              prompt: "Which research method answers both parts of your research question?",
+              options: [
+                {
+                  text: "A quantitative survey only.",
+                  correct: false,
+                  hint: "A survey alone won't explain *how* or *why* team workflows are disrupted in practice."
+                },
+                {
+                  text: "An explanatory sequential mixed-methods design: a survey first, then follow-up interviews.",
+                  correct: true
+                },
+                {
+                  text: "An ethnography of a single meeting room only.",
+                  correct: false,
+                  hint: "Observing one room won't measure how GenAI literacy relates to productivity across workers."
+                }
+              ]
+            },
+            8: {
+              title: "Stage 8: Sampling and Ethics",
+              questions: [
+                {
+                  key: "sample",
+                  prompt: "Part A — Sampling: How should you sample across the two phases?",
+                  options: [
+                    {
+                      text: "Interview five senior IT directors only and skip the employee survey.",
+                      correct: false,
+                      hint: "Skipping the survey leaves the quantitative relationship unmeasured, and IT directors aren't everyday knowledge workers."
+                    },
+                    {
+                      text: "A stratified survey sample of knowledge workers, followed by purposively selected interviewees across high- and low-literacy groups.",
+                      correct: true
+                    }
+                  ]
+                },
+                {
+                  key: "ethics",
+                  prompt: "Part B — Ethics: What is the key ethical safeguard for this study?",
+                  options: [
+                    {
+                      text: "Send individual GenAI usage scores to line managers so they can spot low-performing staff.",
+                      correct: false,
+                      hint: "Sharing individual AI usage data with management puts employees' jobs at risk and violates research ethics."
+                    },
+                    {
+                      text: "Employees may fear their AI usage data will reach management. Keep survey and interview data unlinked to HR records, state voluntary participation clearly, and anonymise.",
+                      correct: true
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+
+        D: {
+          id: "D",
+          name: "Team D",
+          shortTitle: "Greenwashing and consumer trust",
+          unlockPhrase: "CHANGE-ME-D",
+          lecturerClue: "Change one thing, hold the rest still.",
+          stages: {
+            1: {
+              title: "Stage 1: Research Topic",
+              prompt: "Which research topic is appropriately focused and feasible for a master's dissertation?",
+              options: [
+                {
+                  text: "Marketing and the environment",
+                  correct: false,
+                  hint: "Too broad — it lacks a specific consumer group, mechanism, or testable factor."
+                },
+                {
+                  text: "An investigation of consumer trust in brands with unsubstantiated green claims, among adult online shoppers in Ireland, with a focus on third-party certification.",
+                  correct: true
+                },
+                {
+                  text: "One shopper's opinion on a plastic water bottle",
+                  correct: false,
+                  hint: "Too narrow — a single shopper's reaction cannot test causal effects."
+                }
+              ]
+            },
+            2: {
+              title: "Stage 2: Literature and Gap",
+              intro: "Read the five papers in your team's literature pack below, then identify the clearest research gap.",
+              papers: [
+                {
+                  citation: "Pattnayak, Int. Journal of Advances in Business and Management Research",
+                  summary: "Mixed methods with 124 respondents. Greenwashing was linked to more confusion (ρ = 0.52) and lower trust, and certification weakened the effect (interaction β = 0.08, p = 0.04)."
+                },
+                {
+                  citation: "Sustainability, 13(14), 7877 (2021)",
+                  summary: "302 participants, PLS-SEM. Greenwashing perception lowered green trust, and green trust and word-of-mouth mediated the effect on purchase intention."
+                },
+                {
+                  citation: "Greenwashing inoculation experiment in Ireland (ESRI WP760 / ScienceDirect, 2024; verify authors)",
+                  summary: "Randomised participants judged real ads. Learning about greenwashing raised greenwashing ratings for two of three greenwashed ads, with lower trust and purchase intentions."
+                },
+                {
+                  citation: "Review of greenwashing and green trust (IJFMR, 2025)",
+                  summary: "Perceived greenwashing raises confusion and perceived risk. Transparent communication and third-party certification can build trust."
+                },
+                {
+                  citation: "Master's thesis, DiVA (verify authors)",
+                  summary: "Interviews where greenwashing was revealed in stages. Interest in sustainability went with more scepticism, and mistrust lingered."
+                }
+              ],
+              prompt: "Based on the five papers above, what is the gap your study will address?",
+              options: [
+                {
+                  text: "Nobody has ever noticed that greenwashing lowers consumer trust.",
+                  correct: false,
+                  hint: "Both the 2021 Sustainability study and Pattnayak already show that greenwashing lowers trust."
+                },
+                {
+                  text: "Certification's protective effect appears only as a statistical moderator in a small correlational study, and no study in the pack manipulates it directly.",
+                  correct: true
+                },
+                {
+                  text: "Experiments cannot be used to study consumer reactions to advertisements.",
+                  correct: false,
+                  hint: "The 2024 ESRI paper in your pack used a randomised experiment with ads."
+                }
+              ]
+            },
+            3: {
+              title: "Stage 3: Research Question",
+              prompt: "Which research question / hypothesis aligns best with your topic and literature gap?",
+              options: [
+                {
+                  text: "How do marketing managers feel when they write green advertisements?",
+                  correct: false,
+                  hint: "Your topic focuses on consumer trust and third-party certification, not marketers' feelings."
+                },
+                {
+                  text: "Does third-party certification reduce the negative effect of greenwashed claims on brand trust and purchase intention?",
+                  correct: true
+                },
+                {
+                  text: "Why should companies stop polluting the planet?",
+                  correct: false,
+                  hint: "This is an ethical/policy question rather than a testable consumer behaviour question."
+                }
+              ]
+            },
+            5: {
+              title: "Stage 5: Research Philosophy",
+              prompt: "Considering your causal research question and your lecturer's clue, which research philosophy fits best?",
+              options: [
+                {
+                  text: "Interpretivism",
+                  correct: false,
+                  hint: "Interpretivism explores subjective meanings rather than isolating cause-and-effect variables."
+                },
+                {
+                  text: "Positivism",
+                  correct: true
+                },
+                {
+                  text: "Hermeneutics",
+                  correct: false,
+                  hint: "Hermeneutics focuses on interpreting historical or literary texts rather than testing causal hypotheses."
+                }
+              ]
+            },
+            6: {
+              title: "Stage 6: Research Approach",
+              prompt: "Which approach to theory development matches your design?",
+              options: [
+                {
+                  text: "Inductive — observing shoppers in supermarkets with no prior hypotheses.",
+                  correct: false,
+                  hint: "You are testing a specific causal hypothesis derived from prior greenwashing literature."
+                },
+                {
+                  text: "Deductive — deriving testable hypotheses from prior literature and testing them under controlled conditions.",
+                  correct: true
+                },
+                {
+                  text: "Action research — partnering with an NGO to campaign against local retailers.",
+                  correct: false,
+                  hint: "Campaigning is activism/action research, not a controlled test of certification."
+                }
+              ]
+            },
+            7: {
+              title: "Stage 7: Research Method",
+              prompt: "Which research method lets you test whether certification causally reduces greenwashing damage?",
+              options: [
+                {
+                  text: "Two qualitative focus groups discussing eco-labels.",
+                  correct: false,
+                  hint: "Focus groups cannot isolate cause and effect or statistically measure changes in trust."
+                },
+                {
+                  text: "An online between-subjects experiment with third-party certification as the manipulated factor.",
+                  correct: true
+                },
+                {
+                  text: "A historical case study of 1990s environmental regulations.",
+                  correct: false,
+                  hint: "A historical policy study does not test modern online shoppers' reactions to certification."
+                }
+              ]
+            },
+            8: {
+              title: "Stage 8: Sampling and Ethics",
+              questions: [
+                {
+                  key: "sample",
+                  prompt: "Part A — Sampling & Assignment: How should participants enter the experimental groups?",
+                  options: [
+                    {
+                      text: "Let participants choose whichever ad version they prefer to look at.",
+                      correct: false,
+                      hint: "Self-selection destroys internal validity because groups will no longer be comparable."
+                    },
+                    {
+                      text: "Random assignment to experimental conditions, with adult Irish shoppers recruited via an online panel.",
+                      correct: true
+                    }
+                  ]
+                },
+                {
+                  key: "ethics",
+                  prompt: "Part B — Ethics: What is the key ethical safeguard for this study?",
+                  options: [
+                    {
+                      text: "Use real Irish supermarket brands and accuse them of greenwashing in the ad stimuli without telling participants.",
+                      correct: false,
+                      hint: "Falsely accusing real brands risks defamation, and withholding debriefing leaves participants misled."
+                    },
+                    {
+                      text: "Participants view manipulated green claims, so use fictitious brands to avoid defamation and provide a clear debrief explaining the study.",
+                      correct: true
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+
+        E: {
+          id: "E",
+          name: "Team E",
+          shortTitle: "Algorithmic management in gig work",
+          unlockPhrase: "CHANGE-ME-E",
+          lecturerClue: "What you see is only part of what is there.",
+          stages: {
+            1: {
+              title: "Stage 1: Research Topic",
+              prompt: "Which research topic is appropriately focused and feasible for a master's dissertation?",
+              options: [
+                {
+                  text: "Technology and the economy",
+                  correct: false,
+                  hint: "Too broad — specify the worker group, technology mechanism, and geographic context."
+                },
+                {
+                  text: "An investigation of algorithmic management among gig workers in food delivery and parcel platforms, in the context of platform labour in Europe, with a focus on perceived autonomy.",
+                  correct: true
+                },
+                {
+                  text: "One delivery rider's bike route on Friday night",
+                  correct: false,
+                  hint: "Too narrow — comparing across platforms is needed to understand how algorithmic control varies."
+                }
+              ]
+            },
+            2: {
+              title: "Stage 2: Literature and Gap",
+              intro: "Read the five papers in your team's literature pack below, then identify the clearest research gap.",
+              papers: [
+                {
+                  citation: "Duggan, Sherman, Carbery & McDonnell (2020), Human Resource Management Journal, 30(1), 114–132",
+                  summary: "A research agenda arguing that autonomy is often more limited than advertised, asking how experiences vary across organisations."
+                },
+                {
+                  citation: "Grounded theory study of 57 Brazilian gig workers (2023; verify authors)",
+                  summary: "Wellbeing was higher when worker and platform preferences for autonomy or security matched, though matching preferences could still allow unsustainable workloads."
+                },
+                {
+                  citation: "Behavioral Sciences, 14(10), 952 (2024)",
+                  summary: "A survey of 687 workers. Algorithmic management was negatively correlated with perceived autonomy (r = −0.385) and raised job crafting."
+                },
+                {
+                  citation: "Stockholm University thesis (verify authors)",
+                  summary: "15 workers across three industries. Parcel delivery workers had fixed hours, while others had more freedom."
+                },
+                {
+                  citation: "Luiss thesis on food delivery riders (verify authors)",
+                  summary: "All participants said orders were assigned automatically, with no advance choice."
+                }
+              ],
+              prompt: "Based on the five papers above, what is the gap your study will address?",
+              options: [
+                {
+                  text: "No researchers have ever interviewed food delivery or gig workers.",
+                  correct: false,
+                  hint: "Three of the five items in your pack already interviewed gig workers."
+                },
+                {
+                  text: "Findings conflict (reduced autonomy, yet more job crafting) and vary by industry, but the underlying mechanisms behind these differences are unexplained.",
+                  correct: true
+                },
+                {
+                  text: "All gig platforms use identical algorithms and give workers full autonomy.",
+                  correct: false,
+                  hint: "The Stockholm and Luiss studies show sharp differences in scheduling and order assignment across platforms."
+                }
+              ]
+            },
+            3: {
+              title: "Stage 3: Research Question",
+              prompt: "Which research question aligns best with your topic and literature gap?",
+              options: [
+                {
+                  text: "Is algorithmic management bad?",
+                  correct: false,
+                  hint: "Too simplistic — a binary yes/no question misses why outcomes differ across platforms."
+                },
+                {
+                  text: "What mechanisms explain why algorithmic management is experienced as constraining on some platforms and enabling on others?",
+                  correct: true
+                },
+                {
+                  text: "How many food delivery apps were downloaded in Europe in 2024?",
+                  correct: false,
+                  hint: "App download counts tell us nothing about worker autonomy or underlying platform mechanisms."
+                }
+              ]
+            },
+            5: {
+              title: "Stage 5: Research Philosophy",
+              prompt: "Considering your search for underlying mechanisms and your lecturer's clue, which research philosophy fits best?",
+              options: [
+                {
+                  text: "Naive Positivism",
+                  correct: false,
+                  hint: "Naive positivism looks only at surface statistical correlations rather than deeper structural mechanisms."
+                },
+                {
+                  text: "Critical Realism",
+                  correct: true
+                },
+                {
+                  text: "Solipsism",
+                  correct: false,
+                  hint: "Solipsism claims only one's own mind exists, leaving no room for real platform structures."
+                }
+              ]
+            },
+            6: {
+              title: "Stage 6: Research Approach",
+              prompt: "Which approach to theory development matches critical realism?",
+              options: [
+                {
+                  text: "Purely inductive — listing surface quotes without ever connecting them to structural theory.",
+                  correct: false,
+                  hint: "Critical realism goes beyond surface descriptions to theorise the hidden mechanisms causing them."
+                },
+                {
+                  text: "Abductive / retroductive — moving between empirical data and theory to infer the best explanation of underlying mechanisms.",
+                  correct: true
+                },
+                {
+                  text: "Purely deductive — testing a single linear correlation without examining context.",
+                  correct: false,
+                  hint: "A simple linear test won't explain why the same technology acts differently across platform contexts."
+                }
+              ]
+            },
+            7: {
+              title: "Stage 7: Research Method",
+              prompt: "Which research method allows you to compare mechanisms across platform contexts?",
+              options: [
+                {
+                  text: "A cross-sectional survey of 1,000 workers from a single food-delivery app.",
+                  correct: false,
+                  hint: "Studying only one app cannot explain why experiences vary across different platform types."
+                },
+                {
+                  text: "A comparative multiple-case study using worker interviews and platform documents/app rules.",
+                  correct: true
+                },
+                {
+                  text: "A 10-minute laboratory game played by undergraduate students.",
+                  correct: false,
+                  hint: "Students in a 10-minute lab game do not face real livelihood pressures or platform deactivation."
+                }
+              ]
+            },
+            8: {
+              title: "Stage 8: Sampling and Ethics",
+              questions: [
+                {
+                  key: "sample",
+                  prompt: "Part A — Sampling: How should you select cases and participants?",
+                  options: [
+                    {
+                      text: "Convenience sampling of riders from a single restaurant doorway.",
+                      correct: false,
+                      hint: "One doorway on one platform will not capture contrast across food delivery and parcel platforms."
+                    },
+                    {
+                      text: "Purposive sampling across at least two contrasting platform types (food delivery and parcel delivery) to capture structural variation.",
+                      correct: true
+                    }
+                  ]
+                },
+                {
+                  key: "ethics",
+                  prompt: "Part B — Ethics: What is the key ethical safeguard for this study?",
+                  options: [
+                    {
+                      text: "Ask the platform companies to recruit riders for you and share worker ID numbers.",
+                      correct: false,
+                      hint: "Platform gatekeeping exposes workers to retaliation or algorithmic deactivation."
+                    },
+                    {
+                      text: "Gig workers fear account deactivation, so recruit independently without platform gatekeeping, anonymise identities, and use encrypted storage.",
+                      correct: true
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        }
+      }
+    };
+
+    /**
+     * ============================================================================
+     * APPLICATION STATE & LOGIC (No need to edit below unless changing behaviour)
+     * ============================================================================
+     */
+    const STORAGE_KEY = "brm_treasure_hunt_v1";
+    const TOTAL_STAGES = 8;
+
+    const STAGE_LABELS = {
+      1: "Topic",
+      2: "Literature & Gap",
+      3: "Research Question",
+      4: "Lecturer Checkpoint",
+      5: "Philosophy",
+      6: "Approach",
+      7: "Method",
+      8: "Sample & Ethics"
+    };
+
+    let state = loadState();
+    let activeTeamId = null;
+    let lockoutInterval = null;
+    let lockoutRemaining = 0;
+
+    // Temporary UI feedback state per view
+    let uiFeedback = {
+      type: null, // 'error' | 'success' | 'warn'
+      message: "",
+      wrongOptionMap: {} // e.g. { "stage7-0": true } or { "sample-0": true }
+    };
+
+    function getDefaultState() {
+      const teams = {};
+      Object.keys(GAME_CONFIG.teams).forEach((id) => {
+        teams[id] = {
+          unlockedStage: 1,
+          currentStage: 1,
+          completed: false,
+          answers: {} // stores chosen correct text per stage/subquestion
+        };
+      });
+      return { teams };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        const parsed = JSON.parse(raw);
+        const fallback = getDefaultState();
+        Object.keys(fallback.teams).forEach((id) => {
+          if (parsed.teams && parsed.teams[id]) {
+            fallback.teams[id] = { ...fallback.teams[id], ...parsed.teams[id] };
+          }
+        });
+        return fallback;
+      } catch (e) {
+        return getDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage quota errors in private mode
+      }
+    }
+
+    function clearFeedback() {
+      uiFeedback = { type: null, message: "", wrongOptionMap: {} };
+    }
+
+    function clearLockout() {
+      if (lockoutInterval) {
+        clearInterval(lockoutInterval);
+        lockoutInterval = null;
+      }
+      lockoutRemaining = 0;
+    }
+
+    function startLockout(seconds) {
+      clearLockout();
+      lockoutRemaining = seconds;
+      render();
+      lockoutInterval = setInterval(() => {
+        lockoutRemaining -= 1;
+        if (lockoutRemaining <= 0) {
+          clearLockout();
+        }
+        render();
+      }, 1000);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function normalizePhrase(str) {
+      return String(str || "")
+        .toLowerCase()
+        .replace(/\s+/g, "");
+    }
+
+    /* Navigation Actions */
+    function selectTeam(teamId) {
+      clearLockout();
+      clearFeedback();
+      activeTeamId = teamId;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function backToTeams() {
+      clearLockout();
+      clearFeedback();
+      activeTeamId = null;
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function resetCurrentTeam() {
+      if (!activeTeamId) return;
+      const teamName = GAME_CONFIG.teams[activeTeamId].name;
+      if (!confirm(`Reset all progress for ${teamName}? You will return to Stage 1.`)) {
+        return;
+      }
+      clearLockout();
+      clearFeedback();
+      state.teams[activeTeamId] = {
+        unlockedStage: 1,
+        currentStage: 1,
+        completed: false,
+        answers: {}
+      };
+      saveState();
+      render();
+    }
+
+    /* Answer Handlers */
+    function handleSingleOptionSelect(stageNum, optionIndex) {
+      if (lockoutRemaining > 0) return;
+      const teamConfig = GAME_CONFIG.teams[activeTeamId];
+      const teamState = state.teams[activeTeamId];
+      const stageData = teamConfig.stages[stageNum];
+      const chosen = stageData.options[optionIndex];
+
+      if (chosen.correct) {
+        clearLockout();
+        clearFeedback();
+        teamState.answers[`stage_${stageNum}`] = chosen.text;
+        const nextStage = stageNum + 1;
+        teamState.unlockedStage = Math.max(teamState.unlockedStage, nextStage);
+        teamState.currentStage = nextStage;
+        saveState();
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        uiFeedback.type = "error";
+        uiFeedback.message = chosen.hint || "Not quite right. Review the question and try again.";
+        uiFeedback.wrongOptionMap[`s${stageNum}-${optionIndex}`] = true;
+        startLockout(GAME_CONFIG.lockoutSeconds);
+      }
+    }
+
+    function handleStage8OptionSelect(questionKey, optionIndex) {
+      if (lockoutRemaining > 0) return;
+      const teamConfig = GAME_CONFIG.teams[activeTeamId];
+      const teamState = state.teams[activeTeamId];
+      const stageData = teamConfig.stages[8];
+      const qObj = stageData.questions.find((q) => q.key === questionKey);
+      const chosen = qObj.options[optionIndex];
+
+      if (chosen.correct) {
+        clearLockout();
+        teamState.answers[questionKey] = chosen.text;
+        uiFeedback.type = "success";
+        uiFeedback.message = `Correct! ${questionKey === "sample" ? "Sampling" : "Ethics"} locked in.`;
+        // Remove any wrong highlights for this sub-question
+        Object.keys(uiFeedback.wrongOptionMap).forEach((k) => {
+          if (k.startsWith(`${questionKey}-`)) delete uiFeedback.wrongOptionMap[k];
+        });
+
+        // Check if both sample and ethics are now answered correctly
+        if (teamState.answers.sample && teamState.answers.ethics) {
+          clearFeedback();
+          teamState.completed = true;
+          saveState();
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          return;
+        }
+        saveState();
+        render();
+      } else {
+        uiFeedback.type = "error";
+        uiFeedback.message = chosen.hint || "Not quite right. Check the design alignment and try again.";
+        uiFeedback.wrongOptionMap[`${questionKey}-${optionIndex}`] = true;
+        startLockout(GAME_CONFIG.lockoutSeconds);
+      }
+    }
+
+    function handleCheckpointSubmit(event) {
+      event.preventDefault();
+      const inputEl = document.getElementById("checkpoint-input");
+      if (!inputEl) return;
+      const entered = normalizePhrase(inputEl.value);
+      const expected = normalizePhrase(GAME_CONFIG.teams[activeTeamId].unlockPhrase);
+
+      if (entered && entered === expected) {
+        clearFeedback();
+        const teamState = state.teams[activeTeamId];
+        teamState.unlockedStage = Math.max(teamState.unlockedStage, 5);
+        teamState.currentStage = 5;
+        saveState();
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        uiFeedback.type = "error";
+        uiFeedback.message = "Not quite. Ask your lecturer again.";
+        render();
+        const reInput = document.getElementById("checkpoint-input");
+        if (reInput) reInput.focus();
+      }
+    }
+
+    /* Admin / Facilitator View */
+    function isAdminMode() {
+      return window.location.hash.toLowerCase() === "#admin";
+    }
+
+    function adminJumpTo(teamId, stageTarget) {
+      clearLockout();
+      clearFeedback();
+      activeTeamId = teamId;
+      const teamState = state.teams[teamId];
+      if (stageTarget === "complete") {
+        // Populate all correct answers so the summary screen renders cleanly
+        const cfg = GAME_CONFIG.teams[teamId];
+        [1, 2, 3, 5, 6, 7].forEach((s) => {
+          const correctOpt = cfg.stages[s].options.find((o) => o.correct);
+          if (correctOpt) teamState.answers[`stage_${s}`] = correctOpt.text;
+        });
+        cfg.stages[8].questions.forEach((q) => {
+          const correctOpt = q.options.find((o) => o.correct);
+          if (correctOpt) teamState.answers[q.key] = correctOpt.text;
+        });
+        teamState.unlockedStage = 8;
+        teamState.currentStage = 8;
+        teamState.completed = true;
+      } else {
+        const sNum = Number(stageTarget);
+        teamState.completed = false;
+        teamState.unlockedStage = Math.max(teamState.unlockedStage, sNum);
+        teamState.currentStage = sNum;
+      }
+      saveState();
+      render();
+    }
+
+    function renderAdminPanel() {
+      const adminRoot = document.getElementById("admin-root");
+      if (!isAdminMode()) {
+        adminRoot.hidden = true;
+        return;
+      }
+      adminRoot.hidden = false;
+
+      const selectedTeam = activeTeamId || "A";
+      const cfg = GAME_CONFIG.teams[selectedTeam];
+      const currentStage = activeTeamId
+        ? state.teams[selectedTeam].completed
+          ? "complete"
+          : state.teams[selectedTeam].currentStage
+        : 1;
+
+      let keyHtml = `<p><strong>Unlock Phrase:</strong> <code>${escapeHtml(cfg.unlockPhrase)}</code> &bull; <strong>Clue:</strong> "${escapeHtml(cfg.lecturerClue)}"</p>`;
+
+      if (currentStage === "complete") {
+        keyHtml += `<p>Viewing completion screen for ${escapeHtml(cfg.name)}.</p>`;
+      } else if (currentStage === 4) {
+        keyHtml += `<p><strong>Stage 4 Answer:</strong> Enter unlock phrase <code>${escapeHtml(cfg.unlockPhrase)}</code> (ignores spaces &amp; case).</p>`;
+      } else if (currentStage === 8) {
+        cfg.stages[8].questions.forEach((q) => {
+          const ans = q.options.find((o) => o.correct);
+          keyHtml += `<p><strong>${escapeHtml(q.prompt)}</strong><br/>&#10004; ${escapeHtml(ans ? ans.text : "")}</p>`;
+        });
+      } else {
+        const ans = cfg.stages[currentStage].options.find((o) => o.correct);
+        keyHtml += `<p><strong>Stage ${currentStage} Correct Answer:</strong><br/>&#10004; ${escapeHtml(ans ? ans.text : "")}</p>`;
+      }
+
+      adminRoot.innerHTML = `
+        <h2>Facilitator View (#admin)</h2>
+        <div class="admin-controls">
+          <label for="admin-team-select"><strong>Team:</strong></label>
+          <select id="admin-team-select" class="admin-select" onchange="adminJumpTo(this.value, 1)">
+            ${Object.values(GAME_CONFIG.teams)
+              .map(
+                (t) =>
+                  `<option value="${t.id}" ${t.id === selectedTeam ? "selected" : ""}>${escapeHtml(t.name)} — ${escapeHtml(t.shortTitle)}</option>`
+              )
+              .join("")}
+          </select>
+
+          <label for="admin-stage-select"><strong>Jump to:</strong></label>
+          <select id="admin-stage-select" class="admin-select" onchange="adminJumpTo('${selectedTeam}', this.value)">
+            ${[1, 2, 3, 4, 5, 6, 7, 8]
+              .map(
+                (s) =>
+                  `<option value="${s}" ${String(currentStage) === String(s) ? "selected" : ""}>Stage ${s}: ${STAGE_LABELS[s]}</option>`
+              )
+              .join("")}
+            <option value="complete" ${currentStage === "complete" ? "selected" : ""}>Completion Summary</option>
+          </select>
+        </div>
+        <div class="admin-answer-key">${keyHtml}</div>
+      `;
+    }
+
+    /* Main Rendering */
+    function renderHeaderControls() {
+      const headerControls = document.getElementById("header-controls");
+      if (!activeTeamId) {
+        headerControls.innerHTML = "";
+        return;
+      }
+      headerControls.innerHTML = `
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="btn-secondary" onclick="backToTeams()">All Teams</button>
+          <button type="button" class="btn-danger-outline" onclick="resetCurrentTeam()">Reset team</button>
+        </div>
+      `;
+    }
+
+    function renderLanding() {
+      const root = document.getElementById("app-root");
+      const teamCards = Object.values(GAME_CONFIG.teams)
+        .map((team) => {
+          const tState = state.teams[team.id];
+          let statusLabel = "Not started";
+          if (tState.completed) {
+            statusLabel = "&#10004; Completed";
+          } else if (tState.unlockedStage > 1) {
+            statusLabel = `In progress &bull; Stage ${tState.currentStage} of ${TOTAL_STAGES}`;
+          }
+
+          return `
+            <button type="button" class="team-btn" onclick="selectTeam('${team.id}')">
+              <span class="team-btn-title">${escapeHtml(team.name)}</span>
+              <span class="team-btn-sub">${escapeHtml(team.shortTitle)}</span>
+              <span class="team-btn-status">${statusLabel}</span>
+            </button>
+          `;
+        })
+        .join("");
+
+      root.innerHTML = `
+        <div class="card">
+          <h2 style="margin-top:0;">Choose Your Team</h2>
+          <p>Select your assigned team below to begin your research design treasure hunt. Work together to unlock all 8 stages in order.</p>
+          <div class="team-grid">
+            ${teamCards}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderProgressBar(teamConfig, stageNum) {
+      const pct = Math.round((stageNum / TOTAL_STAGES) * 100);
+      return `
+        <div class="progress-wrap">
+          <div class="progress-header">
+            <span>${escapeHtml(teamConfig.name)}: ${escapeHtml(teamConfig.shortTitle)}</span>
+            <span>Stage ${stageNum} of ${TOTAL_STAGES}</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuenow="${stageNum}" aria-valuemin="1" aria-valuemax="${TOTAL_STAGES}" aria-label="Stage ${stageNum} of ${TOTAL_STAGES}">
+            <div class="progress-fill" style="width: ${pct}%;"></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFeedbackBanner() {
+      if (!uiFeedback.type || !uiFeedback.message) return "";
+      const cls =
+        uiFeedback.type === "error"
+          ? "feedback-error"
+          : uiFeedback.type === "success"
+          ? "feedback-success"
+          : "feedback-warn";
+      const prefix =
+        uiFeedback.type === "error"
+          ? "&#9888; Hint: "
+          : uiFeedback.type === "success"
+          ? "&#10004; "
+          : "";
+
+      const timerHtml =
+        lockoutRemaining > 0
+          ? `<div class="lockout-timer">Please wait ${lockoutRemaining} second${lockoutRemaining === 1 ? "" : "s"} before trying again...</div>`
+          : "";
+
+      return `
+        <div class="feedback-box ${cls}" role="alert">
+          <div>${prefix}${escapeHtml(uiFeedback.message)}</div>
+          ${timerHtml}
+        </div>
+      `;
+    }
+
+    function renderStage(teamConfig, teamState) {
+      const root = document.getElementById("app-root");
+      const stageNum = teamState.currentStage;
+      const letters = ["A", "B", "C", "D"];
+
+      // Stage 4: Lecturer Checkpoint
+      if (stageNum === 4) {
+        root.innerHTML = `
+          ${renderProgressBar(teamConfig, 4)}
+          <div class="card">
+            <span class="stage-badge">Stage 4 of ${TOTAL_STAGES} &bull; Checkpoint</span>
+            <h2 class="stage-heading">Check in with your lecturer to get your clue.</h2>
+            <p>Discuss your progress from Stages 1–3 with your lecturer. Once you receive the clue and unlock phrase, enter the phrase below to unlock Stage 5.</p>
+            <div class="clue-box">
+              <strong>Lecturer Clue:</strong> "${escapeHtml(teamConfig.lecturerClue)}"
+            </div>
+            <form class="checkpoint-form" onsubmit="handleCheckpointSubmit(event)">
+              <label for="checkpoint-input" class="sr-only" style="position:absolute;left:-9999px;">Unlock phrase</label>
+              <input
+                id="checkpoint-input"
+                type="text"
+                class="text-input"
+                placeholder="Enter unlock phrase..."
+                autocomplete="off"
+                autocapitalize="characters"
+                required
+              />
+              <button type="submit" class="btn-primary">Unlock Stage 5</button>
+            </form>
+            ${renderFeedbackBanner()}
+          </div>
+        `;
+        return;
+      }
+
+      // Stage 8: Two Questions (Sample & Ethics)
+      if (stageNum === 8) {
+        const stageData = teamConfig.stages[8];
+        const questionsHtml = stageData.questions
+          .map((q) => {
+            const isSolved = Boolean(teamState.answers[q.key]);
+            const optionsHtml = q.options
+              .map((opt, idx) => {
+                const isWrong = Boolean(uiFeedback.wrongOptionMap[`${q.key}-${idx}`]);
+                const isChosenCorrect = isSolved && opt.correct;
+                const extraClass = isChosenCorrect
+                  ? "selected-correct"
+                  : isWrong
+                  ? "selected-wrong"
+                  : "";
+                const disabledAttr = isSolved || lockoutRemaining > 0 ? "disabled" : "";
+
+                return `
+                  <button
+                    type="button"
+                    class="option-btn ${extraClass}"
+                    onclick="handleStage8OptionSelect('${q.key}', ${idx})"
+                    ${disabledAttr}
+                  >
+                    <span class="option-letter" aria-hidden="true">${isChosenCorrect ? "&#10004;" : letters[idx]}</span>
+                    <span>${escapeHtml(opt.text)}</span>
+                  </button>
+                `;
+              })
+              .join("");
+
+            return `
+              <div class="question-block">
+                <p class="question-prompt">
+                  ${escapeHtml(q.prompt)}
+                  ${isSolved ? '<span style="color:var(--success-text);margin-left:8px;">(&#10004; Completed)</span>' : ""}
+                </p>
+                <div class="options-list">
+                  ${optionsHtml}
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+
+        root.innerHTML = `
+          ${renderProgressBar(teamConfig, 8)}
+          <div class="card">
+            <span class="stage-badge">Stage 8 of ${TOTAL_STAGES}</span>
+            <h2 class="stage-heading">${escapeHtml(stageData.title)}</h2>
+            <p>Answer both questions correctly to complete your research design.</p>
+            ${questionsHtml}
+            ${renderFeedbackBanner()}
+          </div>
+        `;
+        return;
+      }
+
+      // Stages 1, 2, 3, 5, 6, 7
+      const stageData = teamConfig.stages[stageNum];
+      let papersHtml = "";
+      if (stageNum === 2 && Array.isArray(stageData.papers)) {
+        papersHtml = `
+          <p>${escapeHtml(stageData.intro)}</p>
+          <div class="papers-list">
+            ${stageData.papers
+              .map(
+                (p, i) => `
+                <article class="paper-card">
+                  <div class="paper-citation">Paper ${i + 1}: ${escapeHtml(p.citation)}</div>
+                  <p class="paper-summary">${escapeHtml(p.summary)}</p>
+                </article>
+              `
+              )
+              .join("")}
+          </div>
+        `;
+      }
+
+      const optionsHtml = stageData.options
+        .map((opt, idx) => {
+          const isWrong = Boolean(uiFeedback.wrongOptionMap[`s${stageNum}-${idx}`]);
+          const extraClass = isWrong ? "selected-wrong" : "";
+          const disabledAttr = lockoutRemaining > 0 ? "disabled" : "";
+          return `
+            <button
+              type="button"
+              class="option-btn ${extraClass}"
+              onclick="handleSingleOptionSelect(${stageNum}, ${idx})"
+              ${disabledAttr}
+            >
+              <span class="option-letter" aria-hidden="true">${letters[idx]}</span>
+              <span>${escapeHtml(opt.text)}</span>
+            </button>
+          `;
+        })
+        .join("");
+
+      root.innerHTML = `
+        ${renderProgressBar(teamConfig, stageNum)}
+        <div class="card">
+          <span class="stage-badge">Stage ${stageNum} of ${TOTAL_STAGES}</span>
+          <h2 class="stage-heading">${escapeHtml(stageData.title)}</h2>
+          ${papersHtml}
+          <div class="question-block">
+            <p class="question-prompt">${escapeHtml(stageData.prompt)}</p>
+            <div class="options-list">
+              ${optionsHtml}
+            </div>
+          </div>
+          ${renderFeedbackBanner()}
+        </div>
+      `;
+    }
+
+    function renderCompletion(teamConfig, teamState) {
+      const root = document.getElementById("app-root");
+      const a = teamState.answers;
+
+      const summaryItems = [
+        { label: "Team", value: `${teamConfig.name} — ${teamConfig.shortTitle}` },
+        { label: "1. Topic", value: a.stage_1 || "" },
+        { label: "2. Literature Gap", value: a.stage_2 || "" },
+        { label: "3. Research Question", value: a.stage_3 || "" },
+        { label: "4. Philosophy", value: a.stage_5 || "" },
+        { label: "5. Approach", value: a.stage_6 || "" },
+        { label: "6. Method", value: a.stage_7 || "" },
+        { label: "7. Sample", value: a.sample || "" },
+        { label: "8. Ethics", value: a.ethics || "" }
+      ];
+
+      root.innerHTML = `
+        <div class="card">
+          <div class="feedback-box feedback-success" style="margin-top:0; margin-bottom:20px;">
+            <strong>&#10004; Your design is complete!</strong> All 8 stages are unlocked and aligned.
+          </div>
+          <h2 style="margin-top:0;">${escapeHtml(teamConfig.name)}: Final Research Design Summary</h2>
+          <div class="summary-list">
+            ${summaryItems
+              .map(
+                (item) => `
+                <div class="summary-row">
+                  <div class="summary-label">${escapeHtml(item.label)}</div>
+                  <div class="summary-value">${escapeHtml(item.value)}</div>
+                </div>
+              `
+              )
+              .join("")}
+          </div>
+          <div class="action-bar no-print">
+            <button type="button" class="btn-primary" onclick="window.print()">Print Summary</button>
+            <button type="button" class="btn-secondary" onclick="backToTeams()">Back to teams</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function render() {
+      renderHeaderControls();
+      renderAdminPanel();
+
+      if (!activeTeamId) {
+        renderLanding();
+        return;
+      }
+
+      const teamConfig = GAME_CONFIG.teams[activeTeamId];
+      const teamState = state.teams[activeTeamId];
+
+      if (teamState.completed) {
+        renderCompletion(teamConfig, teamState);
+      } else {
+        renderStage(teamConfig, teamState);
+      }
+    }
+
+    window.addEventListener("hashchange", render);
+    render();
+  </script>
+</body>
+</html>
